@@ -48,7 +48,7 @@
       document.body && document.body.classList.add("is-loaded", "is-settled");
     }, 4000);
   </script>
-  <link rel="stylesheet" href="styles.css?v=20261124-glance">
+  <link rel="stylesheet" href="styles.css?v=20261201-coaching">
   <script type="application/ld+json">
     {
       "@context": "https://schema.org",
@@ -533,7 +533,7 @@
           <span>The form re-choreographs itself around your answer.</span>
         </div>
 
-        <fieldset class="doors__styles" data-smart-for="Invite you to teach,Book a performance,Build a festival moment,Commission choreography,Coach me one to one">
+        <fieldset class="doors__styles" data-smart-for="Invite you to teach,Book a performance,Build a festival moment,Commission choreography">
           <legend>Useful flavours</legend>
           <div class="doors__checks">
             <label><input type="checkbox" name="style" value="Bollywood / Bollyfolk"><span>Bollywood / Bollyfolk</span></label>
@@ -549,12 +549,16 @@
           <label><span>Your name</span><input type="text" name="name" autocomplete="name" required></label>
           <label><span>Email</span><input type="email" name="email" autocomplete="email" required></label>
           <label data-smart-for="Invite you to teach,Book a performance,Build a festival moment,Commission choreography,Coach me one to one"><span data-field-label="place">City / venue</span><input type="text" name="place" autocomplete="address-level2"></label>
-          <label data-smart-for="Invite you to teach,Book a performance,Build a festival moment,Commission choreography,Coach me one to one"><span data-field-label="date">Date, if there is one</span><input type="date" name="date"></label>
-          <label data-smart-for="Learn with you,Invite you to teach,Book a performance,Build a festival moment,Commission choreography,Coach me one to one"><span data-field-label="people">People / level</span><input type="text" name="people" placeholder="20 beginners, 12 trained dancers, 300 festival humans…"></label>
-          <label data-smart-for="Invite you to teach,Book a performance,Build a festival moment,Commission choreography,Coach me one to one"><span data-field-label="format">Format</span><input type="text" name="format" placeholder="60 min, 2 days, showcase, lecture-demo…"></label>
+          <label data-smart-for="Invite you to teach,Book a performance,Build a festival moment,Commission choreography"><span data-field-label="date">Date, if there is one</span><input type="date" name="date"></label>
+          <label data-smart-for="Learn with you,Invite you to teach,Book a performance,Build a festival moment,Commission choreography"><span data-field-label="people">People / level</span><input type="text" name="people" placeholder="20 beginners, 12 trained dancers, 300 festival humans…"></label>
+          <label data-smart-for="Invite you to teach,Book a performance,Build a festival moment,Commission choreography"><span data-field-label="format">Format</span><input type="text" name="format" placeholder="60 min, 2 days, showcase, lecture-demo…"></label>
+          <label data-smart-for="Coach me one to one" class="is-form-hidden"><span>How would you like to take your lessons? (required)</span><select name="lesson_format" required disabled><option value="">Choose an option</option><option>Online</option><option>In person in Ghent, Belgium</option><option>I’m open to either</option></select></label>
+          <label data-smart-for="Coach me one to one" class="is-form-hidden"><span>What would you like to learn? (required)</span><select name="dance_style" required disabled><option value="">Choose an option</option><option>Bollywood</option><option>Garba</option><option>Bhangra</option><option>Semi-classical</option><option>Another style</option><option>Help me choose</option></select></label>
+          <label data-smart-for="Coach me one to one" class="is-form-hidden"><span>Have you taken dance classes before? (required)</span><select name="dance_experience" required disabled><option value="">Choose an option</option><option>This would be my first time</option><option>I’ve taken a few classes</option><option>I dance regularly</option></select></label>
         </div>
 
-        <label class="doors__message"><span>Tell me enough to get excited</span><textarea name="message" rows="5" required></textarea></label>
+        <label class="doors__message"><span id="messageLabel">Tell me enough to get excited</span><small id="coachingGoalHelp" hidden>You can tell me about a song you’d love to dance to, a special occasion, or why you’d like to start dancing.</small><textarea name="message" rows="5" required></textarea></label>
+        <label class="doors__message is-form-hidden" data-smart-for="Coach me one to one"><span>When are you usually free? (optional)</span><small id="coachingAvailabilityHelp">Share a few days and times that usually work for you. If you’re interested in online lessons, please include your time zone.</small><textarea name="availability" rows="3" aria-describedby="coachingAvailabilityHelp" disabled></textarea></label>
 
         <input type="checkbox" name="botcheck" class="doors__botcheck" tabindex="-1" autocomplete="off" aria-hidden="true" style="display:none">
           <!-- Before the button, not after it. Someone is entitled to know where
@@ -622,7 +626,7 @@
     <img src="assets/cutouts/web/cutout-garba-jump.webp" alt="" width="893" height="1200" loading="lazy" decoding="async">
   </figure>
 
-  <script src="app.js?v=20261120-start" defer></script>
+  <script src="app.js?v=20261201-coaching" defer></script>
 
 </body>
 </html>

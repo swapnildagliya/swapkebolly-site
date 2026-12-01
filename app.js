@@ -495,7 +495,7 @@
     },
     "Coach me one to one": {
       title: "Just you, and whatever you are working towards.",
-      text: "Online from anywhere or in person in Ghent. Tell me what the sessions are for — a performance, a wedding, technique, or confidence on a stage you have already said yes to.",
+      text: "Online from anywhere or in person in Ghent. Whether you’re starting a new hobby or working towards something special, tell me a little about you.",
       labels: { place: "Where are you? (city / time zone)", date: "Timeline, if there is one", people: "Your experience so far", format: "Online, in Ghent, or either" },
       placeholders: {
         people: "Complete beginner, some classes, trained in another style…",
@@ -540,11 +540,20 @@
     const copy = intentCopy[intent];
     /* Learn = name, email, level. A beginner should not have to write a paragraph (critique 20 Nov 2026). */
     const msgField = enquiryForm?.querySelector('textarea[name="message"]');
-    if (msgField) msgField.required = intent !== "Learn with you";
+    const coaching = intent === "Coach me one to one";
+    if (msgField) {
+      msgField.required = intent !== "Learn with you" && !coaching;
+      if (coaching) msgField.setAttribute("aria-describedby", "coachingGoalHelp");
+      else msgField.removeAttribute("aria-describedby");
+    }
+    const messageLabel = enquiryForm?.querySelector("#messageLabel");
+    if (messageLabel) messageLabel.textContent = coaching ? "What would you love to get out of the lessons? (optional)" : "Tell me enough to get excited";
+    const goalHelp = enquiryForm?.querySelector("#coachingGoalHelp");
+    if (goalHelp) goalHelp.hidden = !coaching;
 
     smartGroups.forEach((group) => {
       const allowed = group.dataset.smartFor.split(",").map((item) => item.trim());
-      setGroupState(group, Boolean(intent) && !allowed.includes(intent));
+      setGroupState(group, (allowed.length === 1 && allowed[0] === "Coach me one to one") ? !coaching : Boolean(intent) && !allowed.includes(intent));
     });
 
     Object.entries(defaultLabels).forEach(([field, label]) => {
@@ -617,7 +626,21 @@
     const data = new FormData(enquiryForm);
     const intent = String(data.get("intent") || "Website enquiry");
     const styles = data.getAll("style").map(String).filter(Boolean);
-    const lines = [
+    const coaching = intent === "Coach me one to one";
+    const coachingFields = {
+      "City": String(data.get("place") || "").trim(),
+      "Lesson format": String(data.get("lesson_format") || ""),
+      "Dance style": String(data.get("dance_style") || ""),
+      "Dance experience": String(data.get("dance_experience") || ""),
+      "Lesson goals": String(data.get("message") || "").trim(),
+      "Availability": String(data.get("availability") || "").trim()
+    };
+    const lines = coaching ? [
+      `Website enquiry — ${intent}`,
+      `Name: ${data.get("name") || ""}`,
+      `Email: ${data.get("email") || ""}`,
+      ...Object.entries(coachingFields).filter(([, value]) => value).map(([label, value]) => `${label}: ${value}`)
+    ] : [
       `Website enquiry — ${intent}`,
       "",
       "Hello Swapnil,",
@@ -646,7 +669,7 @@
     }
 
     if (FORM_ACCESS_KEY) {
-      deliver(data, intent, styles, summary);
+      deliver(data, intent, styles, summary, coaching ? coachingFields : null);
     } else {
       sayCurtain(
         "Packed. Not posted.",
@@ -676,7 +699,7 @@
     if (lede) lede.textContent = l;
   }
 
-  async function deliver(data, intent, styles, summary) {
+  async function deliver(data, intent, styles, summary, coachingFields) {
     const acts = document.querySelector("#enquiryActs");
     const say = sayCurtain;
 
@@ -693,13 +716,15 @@
           name: String(data.get("name") || ""),
           email: String(data.get("email") || ""),
           intent,
+          ...(coachingFields ? Object.fromEntries(Object.entries(coachingFields).filter(([, value]) => value)) : {
           styles: styles.join(", "),
           place: String(data.get("place") || ""),
           date: String(data.get("date") || ""),
           people: String(data.get("people") || ""),
           format: String(data.get("format") || ""),
           message: String(data.get("message") || ""),
-          packaged: summary,
+          packaged: summary
+          }),
           botcheck: ""
         })
       });

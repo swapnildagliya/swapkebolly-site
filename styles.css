@@ -1274,7 +1274,7 @@ html.no-js .th-picked { display: none; }
 .doors__fields { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem 1.2rem; }
 .doors__fields label, .doors__message { display: grid; gap: 0.4rem; }
 .doors__fields span, .doors__message span { font-size: 0.82rem; font-weight: 600; letter-spacing: 0.06em; text-transform: uppercase; opacity: 0.75; }
-.doors input[type="text"], .doors input[type="email"], .doors input[type="date"], .doors textarea {
+.doors input[type="text"], .doors input[type="email"], .doors input[type="date"], .doors select, .doors textarea {
   width: 100%;
   font: inherit; color: var(--ink);
   background: white;
@@ -1282,7 +1282,7 @@ html.no-js .th-picked { display: none; }
   padding: 0.7rem 0.85rem;
   transition: box-shadow 180ms var(--ease-out);
 }
-.doors input:focus-visible, .doors textarea:focus-visible { outline: none; box-shadow: 4px 4px 0 var(--marigold); }
+.doors input:focus-visible, .doors textarea:focus-visible, .doors select:focus-visible { outline: none; box-shadow: 4px 4px 0 var(--marigold); }
 .doors textarea { resize: vertical; min-height: 7rem; }
 .doors ::placeholder { color: color-mix(in oklch, var(--ink), transparent 55%); }
 
@@ -1708,10 +1708,10 @@ html.no-js .hero__footer .hero__cue { transform: none; }
 .doors__privacy {
   margin: 0 0 0.9rem; max-width: 52ch;
   font-size: 0.94rem; line-height: 1.55;
-  color: color-mix(in oklch, var(--cream), transparent 32%);
+  color: var(--ink);
 }
-.doors__privacy a { color: var(--marigold); border-bottom: 1px solid color-mix(in oklch, var(--marigold), transparent 55%); }
-@media (hover: hover) and (pointer: fine) { .doors__privacy a:hover { border-color: var(--marigold); } }
+.doors__privacy a { color: var(--ink); border-bottom: 1px solid color-mix(in oklch, var(--ink), transparent 55%); }
+@media (hover: hover) and (pointer: fine) { .doors__privacy a:hover { border-color: var(--ink); } }
 
 /* Photography credit — quieter than the nav, louder than nothing. */
 .footer__credits {
