@@ -1874,5 +1874,8 @@ body.menu-open .topbar__quick { visibility: hidden; }
 .scene--invite .text-link, .glance .eyebrow { color: #160910; }
 .lb-cols { color: var(--cream); opacity: .75; }
 .rl-chapter small { opacity: .75; }
+@media (max-width: 640px) and (prefers-reduced-motion: reduce) {
+  .hero__scribble { display: none; }
+}
 .th-btn { color: #120906; }
 .th-cta .scribble { color: #99310e; }
