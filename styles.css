@@ -1861,3 +1861,18 @@ body.menu-open .topbar__quick { visibility: hidden; }
 .glance__items { list-style: none; margin: 0; padding: 0; display: grid; gap: 0.35rem; }
 .glance__items li { padding-left: 1rem; position: relative; }
 .glance__items li::before { content: "·"; position: absolute; left: 0; font-weight: 700; }
+
+/* Keep the stage pink and set small text in opaque ink. */
+.scene--invite .inv-head .eyebrow, .inv-formats p, .inv-formats p span,
+.inv-formats p strong, .inv-scribble, .inv-proof-lead, .inv-proof-copy {
+  color: #160910;
+  opacity: 1;
+}
+.inv-card > span { color: #812358; }
+.inv-card small { opacity: 1; color: #665e59; }
+
+.scene--invite .text-link, .glance .eyebrow { color: #160910; }
+.lb-cols { color: var(--cream); opacity: .75; }
+.rl-chapter small { opacity: .75; }
+.th-btn { color: #120906; }
+.th-cta .scribble { color: #99310e; }

@@ -170,3 +170,7 @@
 .wt-next .wt-examples li { border-color: color-mix(in oklab, var(--ink-text) 30%, transparent); }
 .wt-next .wt-btn { background: var(--ink-text); color: var(--bold-cream); border-color: var(--ink-text); }
 .wt-next .wt-btn:hover { background: transparent; color: var(--ink-text); }
+
+.wt-card > span, .wt-card small { color: #665e59; opacity: 1; }
+
+.wt-proof .eyebrow, .wt-proof .wt-examples small { opacity: 1; }
