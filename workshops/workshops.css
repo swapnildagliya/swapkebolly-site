@@ -130,36 +130,26 @@
 }
 
 /* ── motion ────────────────────────────────────────────────────────────────
-   Only ever applied under .js-motion, which workshops.js sets after it has
-   confirmed IntersectionObserver exists and reduced-motion is off. With JS
-   blocked, the selector never matches and every element renders at rest —
-   so a direct arrival from a search result can never land on a blank page.
-   D-037: system ease for scroll motion, no bounce, no overshoot. */
-.wt { overflow-x: clip; }          /* x-only clip keeps position:sticky working */
-.js-motion [data-rise] {
-  opacity: 0;
-  transform: translate3d(0, 14px, 0);
-  transition:
-    opacity 520ms var(--ease-out) var(--rise-delay, 0ms),
-    transform 520ms var(--ease-out) var(--rise-delay, 0ms);
-  will-change: opacity, transform;
+   Keep text readable even if Safari pauses animation in a background tab.
+   Animate only the offset, once the observer has marked the item in view. */
+.wt { overflow-x: clip; }
+.wt [data-rise] { opacity: 1; }
+
+@keyframes wt-rise {
+  from { translate: 0 8px; }
+  to { translate: 0 0; }
 }
-.js-motion [data-rise].is-in { opacity: 1; transform: none; }
-.js-motion [data-rise].is-in { will-change: auto; }
 
-/* the hero is above the fold — it rises immediately rather than on scroll */
-.js-motion .wt-hero [data-rise] { transition-duration: 640ms; }
-
-/* a quiet lift on the things you can click, so the page feels alive at rest */
 @media (prefers-reduced-motion: no-preference) {
+  .js-motion [data-rise].is-in {
+    animation: wt-rise 520ms var(--ease-out) var(--rise-delay, 0ms) backwards;
+  }
+  .js-motion .wt-hero [data-rise].is-in { animation-duration: 640ms; }
+
   .wt-card, .wt-route { transition: transform 260ms var(--ease-out), box-shadow 260ms var(--ease-out); }
   .wt-card:hover, .wt-route:hover { transform: translateY(-3px); box-shadow: 0 10px 28px rgb(0 0 0 / .12); }
   .wt-btn { transition: background-color 200ms var(--ease-out), color 200ms var(--ease-out), transform 200ms var(--ease-out); }
   .wt-btn:hover { transform: translateY(-2px); }
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .js-motion [data-rise] { opacity: 1; transform: none; transition: none; }
 }
 
 /* ---------- next public intensive (dated: remove after 24 Jan 2027) ---------- */
