@@ -1473,6 +1473,12 @@ html.js .reveal {
   transition-delay: var(--reveal-delay, 0ms);
 }
 html.js .reveal.is-visible { opacity: 1; transform: translateY(0); }
+/* Direct enquiry links must work even when Safari suspends the reveal. */
+html.js .hello .reveal {
+  opacity: 1;
+  transform: none;
+  transition: none;
+}
 .ticket.reveal:nth-child(2) { --reveal-delay: 60ms; }
 .ticket.reveal:nth-child(3) { --reveal-delay: 120ms; }
 .ticket.reveal:nth-child(4) { --reveal-delay: 180ms; }
