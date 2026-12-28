@@ -656,6 +656,8 @@
       "",
       String(data.get("message") || "")
     ];
+    const foundVia = String(data.get("found_via") || "").trim();
+    if (foundVia) lines.push("", `Found me through: ${foundVia}`);
     const summary = lines.join("\n");
 
     if (!enquiryDone || !enquirySummary) return;
@@ -725,6 +727,7 @@
           message: String(data.get("message") || ""),
           packaged: summary
           }),
+          ...(data.get("found_via") ? { found_via: String(data.get("found_via")) } : {}),
           botcheck: ""
         })
       });
