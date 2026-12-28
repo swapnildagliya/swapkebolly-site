@@ -83,6 +83,19 @@
 .wt-proof figure { margin: 2rem 0 0; }
 .wt-proof img { border-radius: 1rem; width: 100%; }
 .wt-proof figcaption { margin-top: 0.75rem; font-size: 0.85rem; opacity: 0.75; }
+/* two pictures side by side; the film plays in place, full width */
+.wt-media { display: grid; gap: 1.5rem; margin-top: 2rem; grid-template-columns: 1fr; max-width: 26rem; }
+.wt-proof .wt-media figure { margin: 0; }
+@media (min-width: 48rem) { .wt-media { grid-template-columns: repeat(2, minmax(0, 26rem)); max-width: none; } }
+.wt-film-play { position: relative; display: block; color: inherit; }
+.wt-film-play img { display: block; }
+.wt-film-btn {
+  position: absolute; left: 1rem; bottom: 1rem; padding: 0.7rem 1.2rem; border-radius: 999px;
+  background: var(--bold-marigold); color: var(--ink-text); font-family: var(--font-display); font-weight: 800; font-size: 1rem;
+}
+.wt-film-play:focus-visible { outline: 3px solid var(--bold-marigold); outline-offset: 4px; border-radius: 1rem; }
+.wt-film.is-playing { grid-column: 1 / -1; max-width: 53.5rem; }
+.wt-film iframe { display: block; width: 100%; aspect-ratio: 16 / 9; border: 0; border-radius: 1rem; }
 .wt-cities { margin-top: 2rem; font-size: 1.05rem; }
 .wt-fest-title { margin: 3rem 0 0; font-family: var(--font-display); font-size: clamp(1.3rem, 2.6vw, 1.8rem); font-weight: 800; }
 .wt-examples { list-style: none; margin: 1.25rem 0 0; padding: 0; display: grid; gap: 1rem; grid-template-columns: repeat(auto-fit, minmax(min(100%, 15rem), 1fr)); }

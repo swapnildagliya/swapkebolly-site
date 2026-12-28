@@ -1,3 +1,24 @@
+/* The film: a plain YouTube link until pressed, then it plays in the page
+   (privacy-enhanced mode, nothing loads from YouTube before the click). */
+(() => {
+  "use strict";
+  if (location.protocol === "file:") return;
+  document.querySelectorAll(".wt-film-play").forEach((link) => {
+    link.addEventListener("click", (event) => {
+      if (event.metaKey || event.ctrlKey || event.shiftKey) return;
+      event.preventDefault();
+      const frame = document.createElement("iframe");
+      frame.src = `https://www.youtube-nocookie.com/embed/${link.dataset.yt}?autoplay=1&rel=0&start=${link.dataset.start}`;
+      frame.title = "Kalbeliya in the south of France, Swapnil Dagliya";
+      frame.allow = "autoplay; encrypted-media; picture-in-picture; fullscreen";
+      frame.allowFullscreen = true;
+      link.closest("figure").classList.add("is-playing");
+      link.replaceWith(frame);
+      frame.focus();
+    });
+  });
+})();
+
 /* Light motion for /workshops/.
    Progressive enhancement on purpose: the page is fully readable with this file
    blocked or JS off — nothing starts hidden in CSS unless `.js-motion` is set
