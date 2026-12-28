@@ -565,6 +565,18 @@
       if (target) target.placeholder = (copy?.placeholders && copy.placeholders[field]) || placeholder;
     });
 
+    /* Hosts often only know the month, so the teaching door takes a typed window. */
+    const dateField = enquiryForm?.querySelector('[name="date"]');
+    if (dateField) {
+      const teaching = intent === "Invite you to teach";
+      const type = teaching ? "text" : "date";
+      if (dateField.type !== type) {
+        dateField.value = "";
+        dateField.type = type;
+      }
+      dateField.placeholder = teaching ? "October 2027, or 9–11 October" : "";
+    }
+
     if (intentPrompt) {
       intentPrompt.querySelector("strong").textContent = copy?.title || "Choose your doorway.";
       intentPrompt.querySelector("span").textContent = copy?.text || "The form re-choreographs itself around your answer.";

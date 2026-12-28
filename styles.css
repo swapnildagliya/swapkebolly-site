@@ -1252,7 +1252,7 @@ html.no-js .th-picked { display: none; }
 .door--wild { border-style: dashed; }
 .door--wild:has(input:checked) { background: var(--rani); border-color: var(--rani); color: var(--cream); }
 
-.doors__prompt { display: grid; gap: 0.25rem; padding: 1rem 1.2rem; background: color-mix(in oklch, var(--marigold), var(--cream) 55%); border-radius: 0.9rem; }
+.doors__prompt { scroll-margin-top: 6rem; display: grid; gap: 0.25rem; padding: 1rem 1.2rem; background: color-mix(in oklch, var(--marigold), var(--cream) 55%); border-radius: 0.9rem; }
 .doors__prompt strong { font-family: var(--font-display); font-weight: 790; font-stretch: 106%; font-size: 1.25rem; text-transform: uppercase; }
 .doors__prompt span { font-size: 0.95rem; opacity: 0.8; }
 
