@@ -1,0 +1,26 @@
+/* Lesson page: everything shared comes from ../workshops.css. */
+.kh-film { margin: clamp(2rem, 4vw, 3rem) 0 0; max-width: 64rem; scroll-margin-top: 6rem; }
+.kh-film img { display: block; width: 100%; height: auto; border-radius: 1rem; }
+.kh-film iframe { display: block; width: 100%; aspect-ratio: 16 / 9; border: 0; border-radius: 1rem; }
+.kh-film .wt-film-btn { background: var(--ink-text); color: var(--bold-cream); }
+.kh .wt-film-play:focus-visible { outline-color: var(--ink-text); }
+
+.kh-moves { display: grid; gap: clamp(2.5rem, 5vw, 4rem); margin-top: 2.5rem; }
+.kh-move { display: grid; gap: 1.25rem; align-items: center; }
+.kh-move img { display: block; width: 100%; height: auto; border-radius: 1rem; }
+.kh-move h3 { font-size: clamp(1.6rem, 3vw, 2.4rem); }
+.kh-move ol { margin: 1rem 0 1.25rem; padding-left: 1.4rem; list-style: decimal; font-size: 1.1rem; line-height: 1.5; }
+.kh-move li + li { margin-top: 0.5rem; }
+.kh-move p { font-size: 1.05rem; line-height: 1.5; margin-top: 0.5rem; }
+.kh-jump { background: var(--ink-text); color: var(--bold-cream); border-color: var(--ink-text); font-size: 1rem; }
+.kh-jump:hover { background: transparent; color: var(--ink-text); }
+@media (min-width: 48rem) {
+  .kh-move { grid-template-columns: minmax(0, 22rem) minmax(0, 32rem); gap: clamp(2rem, 5vw, 4rem); }
+}
+
+.kh-next a, .kh .wt-ask-note a { text-decoration: underline; text-underline-offset: 3px; }
+.kh-next a { padding: 0.5rem 0; font-weight: 600; }
+.kh .wt-ask-note { opacity: 1; font-size: 1rem; }
+
+.kh .wt-who a { text-decoration: underline; text-underline-offset: 3px; }
+@media (max-width: 40rem) { .kh-film .wt-film-btn { position: static; display: inline-block; margin-top: 1rem; } }

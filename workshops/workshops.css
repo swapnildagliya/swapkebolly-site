@@ -17,7 +17,7 @@
 .wt-home { font-family: var(--font-display); font-weight: 800; letter-spacing: -0.01em; font-size: 1rem; }
 .wt-home small { display: block; font-family: var(--font-body); font-weight: 400; font-size: 0.72rem; opacity: 0.72; letter-spacing: 0.04em; text-transform: uppercase; }
 .wt-bar a.wt-bar-cta {
-  font-family: var(--font-display); font-weight: 700; font-size: 0.9rem;
+  white-space: nowrap; flex: none; font-family: var(--font-display); font-weight: 700; font-size: 0.9rem;
   padding: 0.55rem 1rem; border: 2px solid var(--ink-text); border-radius: 999px;
   background: var(--ink-text); color: var(--bold-marigold);
 }
