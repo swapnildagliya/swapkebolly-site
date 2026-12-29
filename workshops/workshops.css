@@ -134,9 +134,18 @@
 .wt-ask-note { margin-top: 1.25rem; font-size: 0.92rem; opacity: 0.8; }
 
 /* ---------- foot ---------- */
-.wt-foot { background: var(--ink-deep); color: var(--cream); font-size: 0.9rem; }
+/* A <footer>, so the `.wt section` padding above does not reach it. */
+.wt-foot {
+  display: grid; grid-template-columns: 1fr; gap: 1.5rem;
+  padding: clamp(2.5rem, 5vw, 4rem) var(--edge);
+  background: var(--ink-deep); color: var(--cream); font-size: 1rem; line-height: 1.6;
+}
+.wt-foot p { max-width: 34rem; }
 .wt-foot a { text-decoration: underline; text-underline-offset: 3px; }
-.wt-foot p + p { margin-top: 0.75rem; }
+@media (min-width: 56rem) {
+  .wt-foot { grid-template-columns: 1fr 1fr; column-gap: clamp(2rem, 6vw, 6rem); row-gap: 2rem; }
+  .wt-foot p:first-child, .wt-foot p:last-child { grid-column: 1 / -1; }
+}
 
 @media (prefers-reduced-motion: no-preference) {
   .wt-btn, .wt-bar-cta, .wt-class-links a { transition: background-color 200ms var(--ease-out), color 200ms var(--ease-out); }
