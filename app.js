@@ -217,8 +217,10 @@
   const srlSection = document.querySelector("#programme");
 
   if (srlFrame && srlStrip && srlSection) {
+    // Phones and portrait tablets get the upright crop, so the caption stays off his face.
+    const portrait = window.matchMedia("(max-width: 820px)").matches;
     const SCENES = [
-      ["I",   "Learn with me, weekly", "Shoonya Dance Centre · Ghent","Eight classes a week from 15 February.",                   "assets/swapnil-bhangra-001.jpg",              "62% 40%", "#classes"],
+      ["I",   "Learn with me, weekly", "Shoonya Dance Centre · Ghent","Eight classes a week from 15 February.",                   ...(portrait ? ["assets/folk/teaching.jpg", "72% 50%"] : ["assets/folk/teaching-wide.jpg", "35% 50%"]), "#classes"],
       ["II",  "Catch me live",         "Festivals · squares · stages","Festivals, street stages and theatre nights — come find me.",        "assets/swapnil-bollywood-001.jpg",            "50% 40%", "#live"],
       ["III", "Invite me to teach",    "60 min – 5 days",             "A taster, a masterclass, or a multi-day intensive.",            "assets/media/garba-crowd-poster.jpg",         "50% 38%", "#workshops", "assets/media/garba-crowd.mp4"],
       ["IV",  "Book a performance",    "Stage · sangeet · square",    "Or commission the choreography a room needs.",                  "assets/media/hero-loop-poster.jpg",           "50% 42%", "#stage", "assets/media/hero-loop.mp4"],
