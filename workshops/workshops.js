@@ -9,7 +9,7 @@
       event.preventDefault();
       const frame = document.createElement("iframe");
       frame.src = `https://www.youtube-nocookie.com/embed/${link.dataset.yt}?autoplay=1&rel=0&start=${link.dataset.start}`;
-      frame.title = "Kalbeliya in the south of France, Swapnil Dagliya";
+      frame.title = link.getAttribute("aria-label");
       frame.allow = "autoplay; encrypted-media; picture-in-picture; fullscreen";
       frame.allowFullscreen = true;
       link.closest("figure").classList.add("is-playing");
@@ -66,5 +66,65 @@
   // If the reader turns reduced-motion on mid-visit, stop hiding anything.
   reduce.addEventListener?.("change", (e) => {
     if (e.matches) document.documentElement.classList.remove("js-motion");
+  });
+})();
+
+/* The enquiry form on /workshops/ and its French, German and Spanish versions.
+   Same Web3Forms inbox and same "Website enquiry" subject as the homepage form.
+   The dance names always arrive in English. On a local preview nothing is sent. */
+(() => {
+  "use strict";
+  const form = document.querySelector("#wtForm");
+  if (!form) return;
+  const done = document.querySelector("#wtFormDone");
+  const status = document.querySelector("#wtFormStatus");
+  const button = form.querySelector("button[type=submit]");
+  const local = /^(localhost|127\.0\.0\.1)$/.test(location.hostname) || location.protocol === "file:";
+
+  form.addEventListener("submit", async (event) => {
+    event.preventDefault();
+    if (button.disabled || !form.reportValidity()) return;
+    const data = new FormData(form);
+    const get = (name) => String(data.get(name) || "").trim();
+    button.disabled = true;
+    status.textContent = form.dataset.sending;
+    try {
+      if (!local) {
+        const response = await fetch("https://api.web3forms.com/submit", {
+          method: "POST",
+          headers: { "Content-Type": "application/json", Accept: "application/json" },
+          body: JSON.stringify({
+            access_key: "2bb1d384-ba9a-4c74-b300-09087117f016",
+            subject: "Website enquiry — Invite you to teach",
+            from_name: get("name"),
+            name: get("name"),
+            email: get("email"),
+            place: get("place"),
+            date: get("date"),
+            styles: data.getAll("style").join(", "),
+            people: get("people"),
+            format: get("format"),
+            message: get("message"),
+            found_via: get("found_via"),
+            page_language: form.dataset.page,
+            botcheck: data.get("botcheck") ? "on" : ""
+          })
+        });
+        const result = await response.json().catch(() => ({}));
+        if (!response.ok || result.success === false) throw new Error("send failed");
+      }
+      form.hidden = true;
+      done.hidden = false;
+      done.focus();
+    } catch (error) {
+      const link = document.createElement("a");
+      link.href = "https://www.shoonyadance.com/contact";
+      link.target = "_blank";
+      link.rel = "noopener noreferrer";
+      link.textContent = form.dataset.errorLink;
+      status.replaceChildren(`${form.dataset.error} `, link);
+    } finally {
+      button.disabled = false;
+    }
   });
 })();
