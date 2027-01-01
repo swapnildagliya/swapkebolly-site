@@ -243,6 +243,15 @@
         // load, phones included. The URL waits in a data attribute until the
         // scene is actually shown.
         v.dataset.src = o[7];
+        // Hold the performance still through the dark opening and each loop.
+        if (o[7].endsWith("/hero-loop.mp4")) {
+          const revealStage = () => {
+            v.style.opacity = v.currentTime >= 0.65 && v.readyState >= 2 ? "1" : "0";
+          };
+          revealStage();
+          ["timeupdate", "playing", "seeking", "error"].forEach(event =>
+            v.addEventListener(event, revealStage));
+        }
         v.poster = o[4];                             // same still as the card behind it
         v.muted = true; v.loop = true; v.playsInline = true;
         v.preload = "none";
