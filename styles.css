@@ -1993,3 +1993,11 @@ body.menu-open .topbar__quick { visibility: hidden; }
  #srlFrame .srl__title {font-size:min(4vw,6.6svh)!important;line-height:1}
  #srlFrame .srl__select {margin-top:.5rem;min-height:44px;height:44px;padding-block:0}
 }
+
+/* Keep the stage centred and the caption immediately below it on tall phones. */
+@media (max-width: 560px) and (orientation: portrait) {
+  #srlFrame .srl__bg[style*="swapnil-bollywood-001"] {
+    background-size: cover;
+    background-position: 52% center !important;
+  }
+}
