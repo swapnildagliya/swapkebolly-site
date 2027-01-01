@@ -1941,3 +1941,55 @@ body.menu-open .topbar__quick { visibility: hidden; }
 @media(max-width:820px){
 .srl__card[href="#classes"] {background-position:center top!important;background-size:100% auto;padding:calc(56.25vw + 1rem) var(--page) 2rem;height:auto}
 }
+
+/* Give Next its own space below the reel, including touch and keyboard use. */
+#programme .srl__bar:last-of-type {height:3.5rem;padding-right:calc(var(--page) + 7rem);min-width:0}
+#programme .scene-skip {left:auto;right:var(--page);bottom:6px;translate:none;height:44px}
+@media(max-width:760px){
+ #programme .srl__bar:last-of-type span:first-child {display:none}
+ #programme .srl__bar:last-of-type .srl__cue {white-space:normal;line-height:1.3}
+}
+@media(max-width:820px) and (orientation:portrait){
+ .hero__depth {grid-template-rows:auto auto minmax(0,1fr);padding:4.8rem 1rem .5rem;gap:1.2svh}
+ .hero__eyebrow {margin:0;font-size:clamp(.75rem,2.6vw,.84rem);max-width:32em}
+ .hero__title {font-size:min(8.2vw,5.4svh);gap:.13em;align-self:start}
+ .hero__line {white-space:nowrap}
+ .hero__line--2 {position:relative;inset:auto;justify-self:center;line-height:1;margin:0;padding:0;font-size:.62em;transform:none!important}
+ .hero__depth .hero__dancer {position:relative;inset:auto;grid-row:3;align-self:stretch;width:100%;min-height:0;transform:none!important}
+ .hero__depth .hero__dancer img {height:100%;width:100%;object-fit:contain}
+ .hero__shadow,.hero__scribble,.hero__place {display:none}
+ .hero__footer {gap:.75rem;padding-bottom:max(1rem,env(safe-area-inset-bottom))}
+}
+
+@media(max-width:820px) and (max-height:680px){
+ #srlFrame .srl__bg[style*="kalbeliya-hands"] {bottom:53%;background-position:center center!important}
+ #srlFrame:has(.srl__bg.is-on[style*="kalbeliya-hands"]) .srl__caption {bottom:1.2rem}
+}
+
+#programme .srl__stage {grid-template-columns:minmax(0,1fr)}
+#programme .srl__wrap,#programme .srl__bar {min-width:0}
+@media(max-width:460px){
+ #srlFrame .srl__title {font-size:7.7vw}
+ #srlFrame .srl__caption {left:1rem;max-width:calc(100% - 2rem)}
+ #srlFrame .srl__syn {font-size:.88rem}
+ #srlFrame .srl__select {margin-top:.75rem}
+}
+
+@media(max-width:460px) and (max-height:680px){
+ #srlFrame .srl__kicker,#srlFrame .srl__chapter {display:none}
+ #srlFrame .srl__bg[style*="kalbeliya-hands"] {top:1rem}
+}
+
+@media(max-width:820px) and (orientation:portrait){
+ #srlFrame:has(.srl__bg.is-on:is([style*="swapnil-bollywood-001"],[style*="swapnil-gold-1000"])) {background:#21173a;display:grid;grid-template-rows:minmax(0,1fr) auto}
+ #srlFrame .srl__bg:is([style*="swapnil-bollywood-001"],[style*="swapnil-gold-1000"]) {position:relative;grid-area:1 / 1;inset:0;background-repeat:no-repeat;background-size:contain;background-position:center!important}
+ #srlFrame:has(.srl__bg.is-on:is([style*="swapnil-bollywood-001"],[style*="swapnil-gold-1000"])) .srl__veil {display:none}
+ #srlFrame:has(.srl__bg.is-on:is([style*="swapnil-bollywood-001"],[style*="swapnil-gold-1000"])) .srl__caption {grid-row:2;position:relative;inset:auto;margin:1rem;max-width:none}
+}
+
+@media (orientation:landscape) and (max-height:480px){
+ #srlFrame .srl__kicker,#srlFrame .srl__syn,#srlFrame .srl__chapter {display:none}
+ #srlFrame .srl__caption {bottom:.75rem!important;transform:none!important}
+ #srlFrame .srl__title {font-size:min(4vw,6.6svh)!important;line-height:1}
+ #srlFrame .srl__select {margin-top:.5rem;min-height:44px;height:44px;padding-block:0}
+}

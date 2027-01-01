@@ -916,13 +916,13 @@
   const startReg = document.querySelector("#startReg");
   if (startReg) {
     const now = Date.now();
-    if (now >= Date.parse("2026-12-07T09:00:00+01:00") && now <= Date.parse("2027-03-08T23:59:00+01:00")) startReg.textContent = "Registration is open now.";
+    if (now >= Date.parse("2026-12-07T09:00:00+01:00") && now <= Date.parse("2027-03-08T23:59:00+01:00")) startReg.textContent = "Registration is open for weekly classes.";
     else if (now >= Date.parse("2026-11-30T09:00:00+01:00") && now < Date.parse("2026-12-07T09:00:00+01:00")) startReg.textContent = "From Monday 7 December, 09:00. Current Shoonya students can register now.";
   }
   if (p2Reg) {
     const now = Date.now();
     const CUR = Date.parse("2026-11-30T09:00:00+01:00"), ALL = Date.parse("2026-12-07T09:00:00+01:00"), END = Date.parse("2027-03-08T23:59:00+01:00");
-    if (now >= ALL && now <= END) p2Reg.innerHTML = "<strong>Registration is open.</strong> Spring classes start Monday 15 February; the first week, 15–20 February, is a free trial week.";
+    if (now >= ALL && now <= END) p2Reg.innerHTML = "<strong>Registration is open for weekly classes.</strong> Spring classes start Monday 15 February; the first week, 15–20 February, is a free trial week.";
     else if (now >= CUR && now < ALL) p2Reg.innerHTML = "<strong>Current Shoonya students can register now</strong>, with the code from Shoonya’s e-mail. Registration opens for everyone on Monday 7 December at 09:00.";
   }
 
