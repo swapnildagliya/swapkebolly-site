@@ -75,6 +75,7 @@
 (() => {
   "use strict";
   const form = document.querySelector("#wtForm");
+  if (form) document.documentElement.classList.replace("no-js", "js");
   if (!form) return;
   const done = document.querySelector("#wtFormDone");
   const status = document.querySelector("#wtFormStatus");
@@ -95,7 +96,7 @@
           headers: { "Content-Type": "application/json", Accept: "application/json" },
           body: JSON.stringify({
             access_key: "2bb1d384-ba9a-4c74-b300-09087117f016",
-            subject: "Website enquiry — Invite you to teach",
+            subject: get("subject") || "Website enquiry — Invite you to teach",
             from_name: get("name"),
             name: get("name"),
             email: get("email"),
@@ -103,6 +104,7 @@
             date: get("date"),
             styles: data.getAll("style").join(", "),
             people: get("people"),
+            ...(get("budget") ? { budget: get("budget") } : {}),
             format: get("format"),
             message: get("message"),
             found_via: get("found_via"),

@@ -267,3 +267,48 @@
 @media (min-width: 56rem) { .wt-route-grid.is-two { grid-template-columns: repeat(2, 1fr); } }
 :lang(fr) .wt-hero-nb { white-space: nowrap; }
 @media (max-width: 39.99rem) { html:lang(fr) .wt h1, html:lang(fr) body.wt h1 { font-size: min(3rem, 12.6vw); } }
+
+/* Direct routes for hosts and private groups */
+.wt-shortcuts { display:flex; flex-wrap:wrap; align-items:center; gap:.75rem 1.5rem; margin-top:1.6rem }
+.wt-shortcuts a,.party a:not(.wt-bar-cta,.wt-home),.wt-card p a { text-decoration:underline; text-underline-offset:.22em; font-weight:650 }
+.wt-shortcuts a:first-child { padding:.85rem 1.25rem; background:var(--ink-text); color:var(--bold-marigold); text-decoration:none; border-radius:3rem }
+.wt-shortcuts a:first-child:hover { background:var(--rani-deep); color:white }
+.wt-card small + p { margin-top:1rem; line-height:1.85 }
+.wt-proof,.wt-ask { scroll-margin-top:5rem }
+.party .wt-hero { display:grid; align-items:center; gap:4vw; grid-template-columns:1.5fr 1fr; padding-block:clamp(2rem,4vw,4rem) }
+.party h1 { line-height:.98 }
+.party h1 em,.wt-hero h1 em { color:var(--rani-deep) }
+.party .wt-hero img { width:100%; height:auto; border-radius:50% 50% 1rem 1rem }
+.party .wt-shortcuts a:first-child {text-decoration:none}
+.party .wt-teach { display:grid; grid-template-columns:1fr 1fr; gap:3rem }
+.party .wt-teach p { line-height:1.6; font-size:1.125rem }
+.party .wt-teach p+p { margin-top:1rem }
+@media(max-width:48rem){
+  .party .wt-hero,.party .wt-teach {grid-template-columns:1fr;gap:2rem}
+  .party .wt-hero img {max-width:min(100%,24rem);justify-self:center}
+  .wt-bar {flex-wrap:wrap}
+  .wt-home small {display:none}
+}
+@media(max-width:26rem){
+  .wt:not(.party) .wt-lang {order:3;width:100%;justify-content:space-evenly}
+  .wt:not(.party) .wt-lang a {min-height:2rem}
+  .wt-proof,.wt-ask {scroll-margin-top:7rem}
+}
+
+.party #details { scroll-margin-top:6rem }
+.party .wt-hero > div,.party .wt-teach > div { min-width:0 }
+.party .wt-hero h1 { font-size:min(5.35vw,6.5rem) }
+@media(max-width:48rem){
+  .party .wt-hero h1 { font-size:9.15vw }
+}
+@media(max-width:28rem){
+  .party .wt-home { width:5rem; font-size:.88rem }
+  .party .wt-bar a.wt-bar-cta { font-size:.8rem; padding:.55rem .65rem }
+  .party .wt-bar {padding-inline:.75rem;gap:.25rem}
+  .party .wt-lang {margin:auto 0}
+  .wt h2 {font-size:min(8vw,2rem);overflow-wrap:anywhere}
+}
+
+.wt-extra summary { cursor:pointer; font-weight:650; padding-block:.6rem; text-decoration:underline; text-underline-offset:.2em }
+.wt-extra > label,.wt-extra > fieldset { display:block; margin-top:1.3rem }
+.wt-extra { min-width:0 }
