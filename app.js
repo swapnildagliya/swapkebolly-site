@@ -220,7 +220,7 @@
     // Phones and portrait tablets get the upright crop, so the caption stays off his face.
     const portrait = window.matchMedia("(max-width: 820px)").matches;
     const SCENES = [
-      ["I",   "Learn with me, weekly", "Shoonya Dance Centre · Ghent","Eight classes a week from 15 February.",                   ...(portrait ? ["assets/folk/teaching.jpg", "72% 50%"] : ["assets/folk/teaching-wide.jpg", "35% 50%"]), "#classes"],
+      ["I",   "Learn with me, weekly", "Shoonya Dance Centre · Ghent","Nine classes a week from 15 February.",                   "assets/kalbeliya-hands/lesson.jpg", "40% 50%", "#classes"],
       ["II",  "Catch me live",         "Festivals · squares · stages","Festivals, street stages and theatre nights — come find me.",        "assets/swapnil-bollywood-001.jpg",            "50% 40%", "#live"],
       ["III", "Invite me to teach",    "60 min – 5 days",             "A taster, a masterclass, or a multi-day intensive.",            "assets/media/garba-crowd-poster.jpg",         "50% 38%", "#workshops", "assets/media/garba-crowd.mp4"],
       ["IV",  "Book a performance",    "Stage · sangeet · square",    "Or commission the choreography a room needs.",                  "assets/media/hero-loop-poster.jpg",           "50% 42%", "#stage", "assets/media/hero-loop.mp4"],
@@ -879,7 +879,7 @@
     };
     // SOURCE OF TRUTH: Shoonya spring 2027 timetable (preliminary), schedule.shoonyadance.com/schedule-spring-2027/, read 20 Nov 2026.
     // Dance Flow = the renamed Indian Dance Technique (Swapnil, 20 Nov 2026).
-    // Eight classes / six forms / three days, 15 Feb – 12 Jun 2027.
+    // Nine classes / six forms / three days, 15 Feb – 12 Jun 2027.
     const WAYIN = "New? Start with the four-week starter series, 17 Feb – 10 Mar.";
     const P2DAYS = [
       { name: "Tuesday", dow: 2, calls: [
@@ -888,6 +888,7 @@
         ["20:40", "Dance Flow", "Footwork, hands, rhythm — the grammar.", P2L.technique, "Open level", true]] },
       { name: "Wednesday", dow: 3, calls: [
         ["17:20", "Yoga", "Breath, pranayama, a softer landing.", P2L.yoga, "Open level", true],
+        ["18:30", "Bollyfolk", "Bollywood and Indian folk dance.", P2L.bollyfolk, "Open level", true],
         ["19:30", "Bhangra", "Shoulders up, mood up.", P2L.bhangra, "Level 2", false, WAYIN],
         ["20:30", "Indian Semi-Classical", "Kathak vocabulary — a quieter thunder.", P2L.semi, "Level 2", false, WAYIN]] },
       { name: "Thursday", dow: 4, calls: [
@@ -1006,6 +1007,7 @@
         "Bhangra & Jhoomar, Semi-Classical, Group Choreography, Garba & Dandiya Raas, Khoriya",
         "Details ↗", "https://www.shoonyadance.com/calendar/indian-dance-winter-intensive-january-2027",
         "2027-01-22", "2027-01-24"],
+      ["13","Mar","GHENT","Sangam","Shoonya Theatre · 19:30","Details ↗","https://performances.shoonyadance.com/sangam/","2027-03-13","2027-03-13"],
       ["07-09", "May", "GHENT", "Gent India Dans Festival",
         "Edition Five · Shoonya Dance Centre, Gent", "Festival ↗",
         "https://gidf.abcdans.com/", "2027-05-07", "2027-05-09"]
