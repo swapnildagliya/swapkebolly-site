@@ -77,6 +77,20 @@
   const form = document.querySelector("#wtForm");
   if (form) document.documentElement.classList.replace("no-js", "js");
   if (!form) return;
+  // Only the portfolio's named locations can prefill the invitation.
+  const teachingCity = new URLSearchParams(location.search).get("teach");
+  const locations = {
+    ghent:"Ghent, Belgium",bruges:"Bruges, Belgium",brussels:"Brussels, Belgium",antwerp:"Antwerp, Belgium",
+    paris:"Paris, France",lille:"Lille, France",nice:"Nice, France",montpellier:"Montpellier, France",toulouse:"Toulouse, France",
+    rome:"Rome, Italy",bergamo:"Bergamo, Italy",berlin:"Berlin, Germany",frankfurt:"Frankfurt, Germany",
+    nijmegen:"Nijmegen, Netherlands",maastricht:"Maastricht, Netherlands",amsterdam:"Amsterdam, Netherlands",eindhoven:"Eindhoven, Netherlands",prague:"Prague, Czechia"
+  };
+  if (form.elements.budget && !form.elements.place.value && Object.hasOwn(locations, teachingCity)) {
+    form.elements.place.value = locations[teachingCity];
+    const hint = document.createElement("small");
+    hint.textContent = "From the teaching map. Change the location if needed.";
+    form.elements.place.after(hint);
+  }
   const done = document.querySelector("#wtFormDone");
   const status = document.querySelector("#wtFormStatus");
   const button = form.querySelector("button[type=submit]");
