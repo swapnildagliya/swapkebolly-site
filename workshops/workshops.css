@@ -291,7 +291,7 @@
 }
 @media(max-width:26rem){
   .wt:not(.party) .wt-lang {order:3;width:100%;justify-content:space-evenly}
-  .wt:not(.party) .wt-lang a {min-height:2rem}
+  .wt:not(.party) .wt-lang a {min-height:44px}
   .wt-proof,.wt-ask {scroll-margin-top:7rem}
 }
 
@@ -312,3 +312,30 @@
 .wt-extra summary { cursor:pointer; font-weight:650; padding-block:.6rem; text-decoration:underline; text-underline-offset:.2em }
 .wt-extra > label,.wt-extra > fieldset { display:block; margin-top:1.3rem }
 .wt-extra { min-width:0 }
+
+/* Organiser guide and private workshop questions */
+.wt .host-guide{display:grid;grid-template-columns:minmax(0, .9fr) minmax(0,1.1fr);gap:6vw;background:var(--bold-cream);color:var(--ink-text);scroll-margin-top:7rem;border-top:2px solid}
+.host-guide h2{max-width:15ch;overflow-wrap:anywhere}
+.host-guide p,.party-price{font-size:clamp(1rem,1.4vw,1.2rem);line-height:1.55}
+.host-guide a:not(.wt-btn){display:inline-block;padding:.9rem 0;text-decoration:underline;text-underline-offset:.25em;font-weight:700}
+.host-guide details{border-top:1px solid}
+.host-guide details:last-of-type{border-bottom:1px solid}
+.host-guide summary{display:flex;align-items:center;justify-content:space-between;gap:1rem;cursor:pointer;font:700 clamp(1.07rem,1.6vw,1.38rem)/1.2 var(--font-display);padding:1.2rem 0;list-style:none}
+.host-guide summary::-webkit-details-marker{display:none}
+.host-guide summary::after{content:'+';color:var(--rani-deep);font-size:1.6rem}
+.host-guide details[open] summary::after{content:'−'}
+.host-guide details p{padding:0 0 1.4rem}
+.host-guide .wt-btn{margin-top:1.5rem}
+.party .wt-hero figure{margin:0;text-align:center;min-width:0}
+.party figcaption{margin-top:.55rem;font-size:.9rem}
+.party-price{margin-top:.9rem}
+.party .wt-form select{width:100%;min-height:3rem;padding:.8rem;border-radius:.6rem;border:2px solid var(--ink-text);font:inherit;color:var(--ink-text);background:var(--bold-cream)}
+@media(max-width:760px){.wt .host-guide{grid-template-columns:minmax(0,1fr);gap:1.5rem}.host-guide summary{min-height:48px}.party .wt-hero figure{max-width:22rem;margin:auto}}
+
+.host-guide .wt-btn,.party .host-guide .wt-btn{background:var(--ink-text);border-color:var(--ink-text);color:var(--bold-cream);text-decoration:none}
+.host-guide .wt-btn:hover,.party .host-guide .wt-btn:hover{background:var(--rani-deep);color:white}
+
+.wt .wt-lang a,.wt .wt-shortcuts a,.wt .wt-card p a,.wt .wt-bar-cta {
+  display:inline-flex;align-items:center;min-height:44px;min-width:44px
+}
+@media(max-width:760px){.wt .wt-shortcuts{row-gap:.25rem}}

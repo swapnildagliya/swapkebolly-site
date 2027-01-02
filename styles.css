@@ -2011,3 +2011,32 @@ body.menu-open .topbar__quick { visibility: hidden; }
   #srlFrame:has(.srl__bg.is-on[style*="swapnil-bollywood-001"]) {background:#21173a}
   #srlFrame:has(.srl__bg.is-on[style*="swapnil-bollywood-001"]) .srl__veil {display:none}
 }
+
+/* Teaching films and map, in normal flow after Act III */
+.home-tour{position:relative;display:grid;grid-template-columns:1fr 1fr;gap:6vw;align-items:start;background:#131330;color:#fff5df;padding:clamp(4rem,8vw,8rem) var(--page);scroll-margin-top:3rem}
+.home-tour .eyebrow,.home-tour h2 em{color:#ffc634;font-style:normal}
+.home-tour h2{font:850 clamp(3rem,5.6vw,6.8rem)/.97 var(--font-display);letter-spacing:-.055em;margin:1rem 0}
+.tour-copy>p:not(.eyebrow){font:500 clamp(1.06rem,1.4vw,1.35rem)/1.45 var(--font-body);max-width:44ch}
+.tour-atlas{background:#132762;border-radius:1.3rem;overflow:hidden;border:1px solid #fff5df55}
+.tour-europe{position:relative;background:url("workshops/teaching/europe.svg") center/100% 100% no-repeat;aspect-ratio:620/540}
+.tour-europe i,.tour-europe a{position:absolute;left:var(--x);top:var(--y)}
+.tour-europe i{width:clamp(5px,.8vw,12px);aspect-ratio:1;transform:translate(-50%,-50%);background:#ffc634;border:1px solid #131330;border-radius:50%}
+.tour-europe a{display:flex;align-items:center;min-height:44px;padding:0 .7rem;font:750 clamp(.85rem,1.16vw,1.2rem) var(--font-body);transform:translate(6px,-50%);isolation:isolate}
+.tour-europe a::before{position:absolute;inset:5px 0;content:"";border-radius:.4rem;background:#131330;z-index:-1}
+.tour-europe a[href$="ghent"],.tour-europe a[href$="paris"]{transform:translate(calc(-100% - 6px),-50%)}
+.tour-europe a:hover::before,.tour-europe a:focus-visible::before{background:#a10d48}
+.tour-all,.tour-ask{display:flex;justify-content:space-between;align-items:center;font:750 1.1rem var(--font-body);padding:1rem 1.3rem;background:#ffc634;color:#171225}
+.tour-ask{width:fit-content;border-radius:2rem;margin-top:1.4rem}
+.tour-films{margin-top:1.6rem}
+.tour-film,.tour-films summary{border-top:1px solid #fff5df60;display:grid;grid-template-columns:25% 1fr auto;gap:.6rem;align-items:center;min-height:48px;padding:.9rem 0;line-height:1.35;font-size:1rem}
+.tour-film b,.tour-films summary{color:#ffc634}
+.tour-films summary{display:flex;justify-content:space-between;list-style:none;cursor:pointer;font-weight:700}
+.tour-films summary::-webkit-details-marker{display:none}
+.tour-films summary:after{content:"+";font-size:1.35rem}
+.tour-films details[open] summary:after{content:"−"}
+.tour-film:hover,.tour-films summary:hover,.tour-all:hover,.tour-ask:hover{text-decoration:underline;text-underline-offset:.25em}
+@media(max-width:850px){.home-tour{grid-template-columns:minmax(0,1fr);gap:2rem}.tour-atlas{width:100%;max-width:36rem}.tour-film{grid-template-columns:28% 1fr auto;font-size:.95rem}.tour-europe a{font-size:.8rem;padding-inline:.4rem}}
+@media(max-width:390px){.tour-europe a[href$="ghent"]{margin-top:-8px}.tour-film{grid-template-columns:1fr auto;gap:.25rem}.tour-film b{grid-column:1/-1}}
+
+/* Avoid scrolling through the pinned scenes when opening the teaching section. */
+html:has(#teaching:target) { scroll-behavior:auto }
