@@ -278,7 +278,7 @@
 .party .wt-hero { display:grid; align-items:center; gap:4vw; grid-template-columns:1.5fr 1fr; padding-block:clamp(2rem,4vw,4rem) }
 .party h1 { line-height:.98 }
 .party h1 em,.wt-hero h1 em { color:var(--rani-deep) }
-.party .wt-hero img { width:100%; height:auto; border-radius:50% 50% 1rem 1rem }
+.party .wt-hero img { width:100%; height:auto; aspect-ratio:1; object-fit:cover; object-position:50% 65%; border-radius:1.25rem }
 .party .wt-shortcuts a:first-child {text-decoration:none}
 .party .wt-teach { display:grid; grid-template-columns:1fr 1fr; gap:3rem }
 .party .wt-teach p { line-height:1.6; font-size:1.125rem }
@@ -339,3 +339,7 @@
   display:inline-flex;align-items:center;min-height:44px;min-width:44px
 }
 @media(max-width:760px){.wt .wt-shortcuts{row-gap:.25rem}}
+
+.party-photos { grid-column:1/-1; display:grid; grid-template-columns:3fr 4fr; gap:clamp(1rem,2vw,2rem); text-align:center }
+.party-photos img { width:100%; height:auto; border-radius:1rem }
+@media(max-width:40rem){.party-photos{grid-template-columns:1fr;gap:1.75rem}}
